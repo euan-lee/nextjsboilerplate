@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 로컬 저장 게시판 (Next.js + shadcn + TailwindCSS)
 
-## Getting Started
+## 📌 목차
 
-First, run the development server:
+- [프로젝트 개요](#프로젝트-개요)
+- [기술 스택](#기술-스택)
+- [프로젝트 구조](#프로젝트-구조)
+- [실행 방법](#실행-방법)
+- [구현 기능](#구현-기능)
+- [추가 사항](#추가-사항)
+
+---
+
+## 📌 프로젝트 개요
+
+Next.js와 React를 사용하여 **로컬 스토리지를 기반으로 한 커뮤니티 게시판 앱**을 구현한 프로젝트입니다.  
+서버/API 없이 클라이언트 사이드 렌더링(CSR)만 사용하며, 작성한 데이터는 새로고침해도 유지됩니다.
+
+---
+
+## 🛠 기술 스택
+
+- **Next.js 15**
+- **React 19**
+- **TailwindCSS**
+- **shadcn/ui**
+
+---
+
+## 프로젝트 구조
+
+app/
+├─ main/ # 글 목록 페이지
+│ └─ components/ # Main 전용 컴포넌트
+├─ post/ # 글 작성 페이지
+│ └─ components/ # Post 전용 컴포넌트
+├─ detail/ # 글 상세/댓글 페이지
+│ └─ components/ # Detail 전용 컴포넌트
+├─ \_context/ # 전역 상태 관리(usePostContext)
+├─ \_hooks/ # 공통 훅
+├─ \_type/ # 타입 정의
+└─ components/ # 공통 UI 컴포넌트
+
+- **Main 페이지**
+
+  - 글 목록 확인
+  - 최신순/역최신, 댓글순 필터 기능
+  - 글쓰기 기능
+  - 가상화 리스트 적용으로 성능 최적화
+
+- **Post 페이지**
+
+  - 새 글 작성 기능
+
+- **Detail 페이지**
+
+  - 댓글 작성 및 리스트 확인
+  - 글 삭제 기능
+
+- **공통 설계**
+  - 공통 컴포넌트, 훅, 타입 등은 `app` 하위 전역 폴더에 배치
+  - 특정 도메인에 한정된 컴포넌트는 해당 도메인의 `components` 폴더에 위치
+
+---
+
+## 실행 방법
+
+````bash
+# 프로젝트 설치
+npm install
+
+# 개발 서버 실행
+npm run dev
+
+---
+
+## 🚀 실행 방법
 
 ```bash
+# 의존성 설치
+npm install
+
+# 개발 서버 실행
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# 빌드
+npm run build
+````
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+브라우저에서 http://localhost:3000/main 접속 후 테스트 가능합니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📁 구현 기능
 
-To learn more about Next.js, take a look at the following resources:
+필수 기능
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+게시글 목록 보기 (제목만 표시) - [o]
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+게시글 작성 (제목 + 내용) - [o]
 
-## Deploy on Vercel
+게시글 상세 페이지 (내용 보기, 삭제 기능 포함) - [o]
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+댓글 작성 (각 게시글에 대해 댓글 입력 가능) - [o]
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+작성한 데이터 새로고침 후에도 유지 (LocalStorage 사용) - [o]
+
+선택 과제 / 플러스 점수
+
+게시글 목록 검색 필터(추가로 댓글 따라 정렬기능도 추가) - [o]
+
+댓글 목록 작성 시간 표시 - [o]
+
+게시글 목록 최신순 정렬 - [o]
